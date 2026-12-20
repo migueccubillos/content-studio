@@ -1,0 +1,943 @@
+[
+  {
+    "phase": "run",
+    "started": "2026-12-20T15:44:59+00:00",
+    "seconds": 231.5,
+    "trace_url": "https://smith.langchain.com/public/6bfc1502-254e-4423-a870-eab88e846871/r",
+    "models": {
+      "researcher": "claude-haiku-5-5",
+      "outliner": "claude-sonnet-5-5",
+      "writer": "claude-sonnet-5-5",
+      "fact_checker": "claude-opus-5-5",
+      "editor": "claude-sonnet-5-5",
+      "seo": "claude-haiku-5-5"
+    },
+    "usage": {
+      "claude-haiku-5-5": {
+        "input_tokens": 83390,
+        "output_tokens": 6938
+      },
+      "claude-sonnet-5-5": {
+        "input_tokens": 49280,
+        "output_tokens": 12627
+      },
+      "claude-opus-5-5": {
+        "input_tokens": 52641,
+        "output_tokens": 13820
+      }
+    },
+    "events": [
+      {
+        "node": "researcher",
+        "seconds": 27.3,
+        "agent": "researcher",
+        "summary": "47 search hits, 12 pages read, 6 sources kept, 0 facts dropped because their quote was not on the page"
+      },
+      {
+        "node": "outliner",
+        "seconds": 13.2,
+        "agent": "outliner",
+        "summary": "5 sections planned, 0 key claims removed for having no valid source"
+      },
+      {
+        "node": "writer",
+        "seconds": 22.6,
+        "agent": "writer",
+        "summary": "first draft: 5 sections, 1134 words"
+      },
+      {
+        "node": "fact_checker",
+        "seconds": 33.1,
+        "agent": "fact_checker",
+        "summary": "round 1: 18 claims checked, 6 problem(s), sent back to the writer",
+        "claims": [
+          {
+            "section": 1,
+            "claim": "Health insurance is compulsory.",
+            "source_ids": [],
+            "verdict": "uncited",
+            "evidence_quote": "",
+            "problem": "This is a checkable factual claim with no source marker, and S3 lists exemptions such as EU students, bilateral-agreement countries and Erasmus+ students.",
+            "suggested_fix": "Add [S3] and qualify it, e.g. 'Health insurance is compulsory for most non-EU students.'",
+            "by": "model"
+          },
+          {
+            "section": 2,
+            "claim": "If you study in Czech, tuition is free at public universities, and that applies to all nationalities [S5].",
+            "source_ids": [
+              "S5"
+            ],
+            "verdict": "supported",
+            "evidence_quote": "Tuition is free at public universities if you study in Czech — and this applies to all nationalities, not just EU citizens.",
+            "problem": "",
+            "suggested_fix": "",
+            "by": "model"
+          },
+          {
+            "section": 2,
+            "claim": "you need Czech good enough to follow lectures and pass exams, which usually means a year or more of language preparation first.",
+            "source_ids": [],
+            "verdict": "uncited",
+            "evidence_quote": "",
+            "problem": "No source is cited, and S5 only says 'many' internationals spend a year in preparation, not that it usually takes a year or more.",
+            "suggested_fix": "Cite S5 and soften the wording to 'many international students spend a year in a preparatory Czech course first [S5].'",
+            "by": "model"
+          },
+          {
+            "section": 2,
+            "claim": "Masaryk University charges 3,000-7,500 EUR per year at most faculties for English-taught bachelor's and master's programmes [S2].",
+            "source_ids": [
+              "S2"
+            ],
+            "verdict": "supported",
+            "evidence_quote": "Masaryk University charges 3,000-7,500 EUR per year at most of its faculties for English-taught bachelor's and master's programmes",
+            "problem": "",
+            "suggested_fix": "",
+            "by": "model"
+          },
+          {
+            "section": 2,
+            "claim": "Its English and other foreign-language programmes run up to 30,620 EUR a year [S2].",
+            "source_ids": [
+              "S2"
+            ],
+            "verdict": "supported",
+            "evidence_quote": "Charles University's programmes in English and other foreign languages run up to 30,620 EUR a year",
+            "problem": "",
+            "suggested_fix": "",
+            "by": "model"
+          },
+          {
+            "section": 2,
+            "claim": "At Charles University's ÚJOP institute, these programmes cost 5,250-7,400 EUR for three trimesters [S2].",
+            "source_ids": [
+              "S2"
+            ],
+            "verdict": "supported",
+            "evidence_quote": "the Czech-track foundation programmes at Charles University's ÚJOP institute cost 5,250-7,400 EUR for three trimesters",
+            "problem": "",
+            "suggested_fix": "",
+            "by": "model"
+          },
+          {
+            "section": 3,
+            "claim": "Since 2021, foreigners from third countries, including full-time students, have had to register for health insurance with PVZP, unless a bilateral agreement exists with their home country [S3].",
+            "source_ids": [
+              "S3"
+            ],
+            "verdict": "supported",
+            "evidence_quote": "Since 2021, it has been mandatory for foreigners from third countries – including full-time students – to register for health insurance with the private arm of Czechia’s state insurance company, PVZP (unless a bilateral agreement exists).",
+            "problem": "",
+            "suggested_fix": "",
+            "by": "model"
+          },
+          {
+            "section": 3,
+            "claim": "For students, comprehensive cover costs over CZK 17,000 for 12 months [S3].",
+            "source_ids": [
+              "S3"
+            ],
+            "verdict": "supported",
+            "evidence_quote": "For students, this costs over CZK 17,000 for 12 months of comprehensive health insurance.",
+            "problem": "",
+            "suggested_fix": "",
+            "by": "model"
+          },
+          {
+            "section": 3,
+            "claim": "In a student dormitory or shared flat, basic living costs run around 500 to 800 euros a month [S4].",
+            "source_ids": [
+              "S4"
+            ],
+            "verdict": "supported",
+            "evidence_quote": "Around 500 to 800 euros (EUR) a month for basic living costs, if you live in a student dormitory or shared flat.",
+            "problem": "",
+            "suggested_fix": "",
+            "by": "model"
+          },
+          {
+            "section": 3,
+            "claim": "A private flat or regular meals out will push that figure higher [S4].",
+            "source_ids": [
+              "S4"
+            ],
+            "verdict": "supported",
+            "evidence_quote": "A whole private flat, Prague or Brno, or eating out often costs more.",
+            "problem": "",
+            "suggested_fix": "",
+            "by": "model"
+          },
+          {
+            "section": 3,
+            "claim": "Over a 12-month year, that range comes to roughly 6,000 to 9,600 euros before tuition and insurance.",
+            "source_ids": [],
+            "verdict": "uncited",
+            "evidence_quote": "",
+            "problem": "This is a calculated figure with no source marker, although the arithmetic from S4's monthly range is correct.",
+            "suggested_fix": "Add [S4] and state that the figure is 12 × the 500-800 EUR monthly range from S4.",
+            "by": "model"
+          },
+          {
+            "section": 4,
+            "claim": "The figure most often quoted is CZK 115,810 for one year [S4]. Treat it as the ministry's worked example, not a fee.",
+            "source_ids": [
+              "S4"
+            ],
+            "verdict": "partially_supported",
+            "evidence_quote": "For the visa you must show CZK 115,810 (Czech koruna) for 1 year. This is the Ministry of the Interior's worked example, not a fee.",
+            "problem": "S4 gives the figure and calls it the ministry's worked example, but no source says it is the figure 'most often quoted'.",
+            "suggested_fix": "Replace 'The figure most often quoted is' with 'One guide gives' or 'S4 cites'.",
+            "by": "model"
+          },
+          {
+            "section": 4,
+            "claim": "One puts the proof-of-funds figure at roughly CZK 124,500 for the year, which conflicts with the 115,810 figure [S5].",
+            "source_ids": [
+              "S5"
+            ],
+            "verdict": "supported",
+            "evidence_quote": "The Ministry of the Interior (MV ČR) sets the figure at roughly CZK 124,500 for the year",
+            "problem": "",
+            "suggested_fix": "",
+            "by": "model"
+          },
+          {
+            "section": 4,
+            "claim": "A further source gives it as 46,950 CZK for the initial period plus 6,260 CZK for each additional full month [S2].",
+            "source_ids": [
+              "S2"
+            ],
+            "verdict": "supported",
+            "evidence_quote": "46,950 CZK for the initial period plus 6,260 CZK for each additional full month",
+            "problem": "",
+            "suggested_fix": "",
+            "by": "model"
+          },
+          {
+            "section": 4,
+            "claim": "The Ministry of the Interior officially has 60 days to decide a student visa, but in practice the wait can be anything from 2 weeks to 7 months [S6].",
+            "source_ids": [
+              "S6"
+            ],
+            "verdict": "supported",
+            "evidence_quote": "Although the MOI officially has 60 days to make the decision, in real life, this can be anything between 2 weeks and 7 months.",
+            "problem": "",
+            "suggested_fix": "",
+            "by": "model"
+          },
+          {
+            "section": 4,
+            "claim": "It is handled by public higher education institutions, not by the ministry [S1].",
+            "source_ids": [
+              "S1"
+            ],
+            "verdict": "partially_supported",
+            "evidence_quote": "General academic recognition of foreign higher education ... is carried out, upon application, by public higher education institutions",
+            "problem": "S1 covers only recognition of foreign higher education; S2 says a foreign secondary certificate, which bachelor's applicants need recognised, is handled by the competent regional authority.",
+            "suggested_fix": "Specify that recognition of a foreign university degree is handled by public higher education institutions [S1], while a foreign secondary certificate is recognised by the regional authority [S2].",
+            "by": "model"
+          },
+          {
+            "section": 4,
+            "claim": "The fee is CZK 3,000, paid once the procedure starts [S1].",
+            "source_ids": [
+              "S1"
+            ],
+            "verdict": "supported",
+            "evidence_quote": "Once the nostrification procedure itself has been initiated, a fee of CZK 3,000 is paid",
+            "problem": "",
+            "suggested_fix": "",
+            "by": "model"
+          },
+          {
+            "section": 4,
+            "claim": "Recognition is mainly needed for further study in the Czech Republic [S1]",
+            "source_ids": [
+              "S1"
+            ],
+            "verdict": "supported",
+            "evidence_quote": "The official recognition may be required only in cases that are stated in law (primarily for purpose of further study in Czech Republic).",
+            "problem": "",
+            "suggested_fix": "",
+            "by": "model"
+          }
+        ],
+        "issues": [
+          {
+            "section": 1,
+            "claim": "Health insurance is compulsory.",
+            "source_ids": [],
+            "verdict": "uncited",
+            "evidence_quote": "",
+            "problem": "This is a checkable factual claim with no source marker, and S3 lists exemptions such as EU students, bilateral-agreement countries and Erasmus+ students.",
+            "suggested_fix": "Add [S3] and qualify it, e.g. 'Health insurance is compulsory for most non-EU students.'",
+            "by": "model"
+          },
+          {
+            "section": 2,
+            "claim": "you need Czech good enough to follow lectures and pass exams, which usually means a year or more of language preparation first.",
+            "source_ids": [],
+            "verdict": "uncited",
+            "evidence_quote": "",
+            "problem": "No source is cited, and S5 only says 'many' internationals spend a year in preparation, not that it usually takes a year or more.",
+            "suggested_fix": "Cite S5 and soften the wording to 'many international students spend a year in a preparatory Czech course first [S5].'",
+            "by": "model"
+          },
+          {
+            "section": 3,
+            "claim": "Over a 12-month year, that range comes to roughly 6,000 to 9,600 euros before tuition and insurance.",
+            "source_ids": [],
+            "verdict": "uncited",
+            "evidence_quote": "",
+            "problem": "This is a calculated figure with no source marker, although the arithmetic from S4's monthly range is correct.",
+            "suggested_fix": "Add [S4] and state that the figure is 12 × the 500-800 EUR monthly range from S4.",
+            "by": "model"
+          },
+          {
+            "section": 4,
+            "claim": "The figure most often quoted is CZK 115,810 for one year [S4]. Treat it as the ministry's worked example, not a fee.",
+            "source_ids": [
+              "S4"
+            ],
+            "verdict": "partially_supported",
+            "evidence_quote": "For the visa you must show CZK 115,810 (Czech koruna) for 1 year. This is the Ministry of the Interior's worked example, not a fee.",
+            "problem": "S4 gives the figure and calls it the ministry's worked example, but no source says it is the figure 'most often quoted'.",
+            "suggested_fix": "Replace 'The figure most often quoted is' with 'One guide gives' or 'S4 cites'.",
+            "by": "model"
+          },
+          {
+            "section": 4,
+            "claim": "It is handled by public higher education institutions, not by the ministry [S1].",
+            "source_ids": [
+              "S1"
+            ],
+            "verdict": "partially_supported",
+            "evidence_quote": "General academic recognition of foreign higher education ... is carried out, upon application, by public higher education institutions",
+            "problem": "S1 covers only recognition of foreign higher education; S2 says a foreign secondary certificate, which bachelor's applicants need recognised, is handled by the competent regional authority.",
+            "suggested_fix": "Specify that recognition of a foreign university degree is handled by public higher education institutions [S1], while a foreign secondary certificate is recognised by the regional authority [S2].",
+            "by": "model"
+          },
+          {
+            "section": 5,
+            "claim": "**Add 12 months of living costs.** Use the dormitory or shared-flat figure if that is realistic, and the higher figure if you want your own flat.",
+            "source_ids": [],
+            "verdict": "uncited",
+            "evidence_quote": "",
+            "problem": "The sentence states a figure or date without a citation.",
+            "suggested_fix": "Add the source that supports the figure, or remove the figure.",
+            "by": "code"
+          }
+        ]
+      },
+      {
+        "node": "writer",
+        "seconds": 23.4,
+        "agent": "writer",
+        "summary": "revision 1: rewrote section(s) 1, 2, 3, 4, 5"
+      },
+      {
+        "node": "fact_checker",
+        "seconds": 37.7,
+        "agent": "fact_checker",
+        "summary": "round 2: 20 claims checked, 4 problem(s), sent back to the writer",
+        "claims": [
+          {
+            "section": 1,
+            "claim": "Health insurance is compulsory for most non-EU students, unless a bilateral agreement with your country applies [S3].",
+            "source_ids": [
+              "S3"
+            ],
+            "verdict": "supported",
+            "evidence_quote": "it has been mandatory for foreigners from third countries – including full-time students – to register for health insurance with the private arm of Czechia’s state insurance company, PVZP (unless a bilateral agreement exists)",
+            "problem": "",
+            "suggested_fix": "",
+            "by": "model"
+          },
+          {
+            "section": 1,
+            "claim": "The visa process asks you to prove you have money before you arrive.",
+            "source_ids": [],
+            "verdict": "uncited",
+            "evidence_quote": "",
+            "problem": "This checkable claim has no citation, although S4 and S5 both describe the proof-of-funds requirement.",
+            "suggested_fix": "Add a citation, for example [S5], which states that non-EU students applying for a long-stay study visa must prove they can support themselves.",
+            "by": "model"
+          },
+          {
+            "section": 2,
+            "claim": "If you study in Czech, tuition is free at public universities, and that applies to all nationalities [S5].",
+            "source_ids": [
+              "S5"
+            ],
+            "verdict": "supported",
+            "evidence_quote": "Tuition is free at public universities if you study in Czech — and this applies to all nationalities, not just EU citizens.",
+            "problem": "",
+            "suggested_fix": "",
+            "by": "model"
+          },
+          {
+            "section": 2,
+            "claim": "Masaryk University charges 3,000-7,500 EUR per year at most faculties for English-taught bachelor's and master's programmes [S2].",
+            "source_ids": [
+              "S2"
+            ],
+            "verdict": "supported",
+            "evidence_quote": "Masaryk University charges 3,000-7,500 EUR per year at most of its faculties for English-taught bachelor's and master's programmes",
+            "problem": "",
+            "suggested_fix": "",
+            "by": "model"
+          },
+          {
+            "section": 2,
+            "claim": "Its English and other foreign-language programmes run up to 30,620 EUR a year [S2].",
+            "source_ids": [
+              "S2"
+            ],
+            "verdict": "supported",
+            "evidence_quote": "Charles University's programmes in English and other foreign languages run up to 30,620 EUR a year",
+            "problem": "",
+            "suggested_fix": "",
+            "by": "model"
+          },
+          {
+            "section": 2,
+            "claim": "At Charles University's ÚJOP institute, these programmes cost 5,250-7,400 EUR for three trimesters [S2].",
+            "source_ids": [
+              "S2"
+            ],
+            "verdict": "supported",
+            "evidence_quote": "the Czech-track foundation programmes at Charles University's ÚJOP institute cost 5,250-7,400 EUR for three trimesters",
+            "problem": "",
+            "suggested_fix": "",
+            "by": "model"
+          },
+          {
+            "section": 3,
+            "claim": "Since 2021, foreigners from third countries, including full-time students, have had to register for health insurance with PVZP, unless a bilateral agreement exists with their home country [S3].",
+            "source_ids": [
+              "S3"
+            ],
+            "verdict": "supported",
+            "evidence_quote": "Since 2021, it has been mandatory for foreigners from third countries – including full-time students – to register for health insurance with the private arm of Czechia’s state insurance company, PVZP (unless a bilateral agreement exists).",
+            "problem": "",
+            "suggested_fix": "",
+            "by": "model"
+          },
+          {
+            "section": 3,
+            "claim": "For students, comprehensive cover costs over CZK 17,000 for 12 months [S3].",
+            "source_ids": [
+              "S3"
+            ],
+            "verdict": "supported",
+            "evidence_quote": "For students, this costs over CZK 17,000 for 12 months of comprehensive health insurance.",
+            "problem": "",
+            "suggested_fix": "",
+            "by": "model"
+          },
+          {
+            "section": 3,
+            "claim": "In a student dormitory or shared flat, basic living costs run around 500 to 800 euros a month [S4].",
+            "source_ids": [
+              "S4"
+            ],
+            "verdict": "supported",
+            "evidence_quote": "Around 500 to 800 euros (EUR) a month for basic living costs, if you live in a student dormitory or shared flat.",
+            "problem": "",
+            "suggested_fix": "",
+            "by": "model"
+          },
+          {
+            "section": 3,
+            "claim": "A private flat or regular meals out will push that figure higher [S4].",
+            "source_ids": [
+              "S4"
+            ],
+            "verdict": "supported",
+            "evidence_quote": "A whole private flat, Prague or Brno, or eating out often costs more.",
+            "problem": "",
+            "suggested_fix": "",
+            "by": "model"
+          },
+          {
+            "section": 3,
+            "claim": "Multiplying that monthly range by 12 gives roughly 6,000 to 9,600 euros a year before tuition and insurance [S4].",
+            "source_ids": [
+              "S4"
+            ],
+            "verdict": "partially_supported",
+            "evidence_quote": "Around 500 to 800 euros (EUR) a month for basic living costs, if you live in a student dormitory or shared flat.",
+            "problem": "S4 gives only the monthly range; the arithmetic is correct, but the annual figure is the writer's own calculation and S4 does not state it.",
+            "suggested_fix": "Move the [S4] marker so it cites only the monthly range, and present the 6,000-9,600 EUR yearly figure as your own multiplication.",
+            "by": "model"
+          },
+          {
+            "section": 4,
+            "claim": "One guide cites CZK 115,810 for one year [S4]. Treat it as the ministry's worked example, not a fee.",
+            "source_ids": [
+              "S4"
+            ],
+            "verdict": "supported",
+            "evidence_quote": "For the visa you must show CZK 115,810 (Czech koruna) for 1 year. This is the Ministry of the Interior's worked example, not a fee.",
+            "problem": "",
+            "suggested_fix": "",
+            "by": "model"
+          },
+          {
+            "section": 4,
+            "claim": "One puts the proof-of-funds figure at roughly CZK 124,500 for the year, which conflicts with the 115,810 figure [S5].",
+            "source_ids": [
+              "S5"
+            ],
+            "verdict": "supported",
+            "evidence_quote": "The Ministry of the Interior (MV ČR) sets the figure at roughly CZK 124,500 for the year",
+            "problem": "",
+            "suggested_fix": "",
+            "by": "model"
+          },
+          {
+            "section": 4,
+            "claim": "A further source gives it as 46,950 CZK for the initial period plus 6,260 CZK for each additional full month [S2].",
+            "source_ids": [
+              "S2"
+            ],
+            "verdict": "supported",
+            "evidence_quote": "46,950 CZK for the initial period plus 6,260 CZK for each additional full month",
+            "problem": "",
+            "suggested_fix": "",
+            "by": "model"
+          },
+          {
+            "section": 4,
+            "claim": "These are not three ways of saying the same thing, so don't assume any one of them is the amount that applies to you.",
+            "source_ids": [],
+            "verdict": "uncited",
+            "evidence_quote": "",
+            "problem": "No source makes this comparison, and S2's formula over 12 months (46,950 + 11 × 6,260) comes to exactly 115,810 CZK, so the S2 and S4 figures actually agree; only S5's 124,500 differs.",
+            "suggested_fix": "Explain that S2's per-month formula reproduces S4's 115,810 CZK for a year, and that only S5's roughly 124,500 CZK conflicts with them.",
+            "by": "model"
+          },
+          {
+            "section": 4,
+            "claim": "The Ministry of the Interior officially has 60 days to decide a student visa, but in practice the wait can be anything from 2 weeks to 7 months [S6].",
+            "source_ids": [
+              "S6"
+            ],
+            "verdict": "supported",
+            "evidence_quote": "Although the MOI officially has 60 days to make the decision, in real life, this can be anything between 2 weeks and 7 months.",
+            "problem": "",
+            "suggested_fix": "",
+            "by": "model"
+          },
+          {
+            "section": 4,
+            "claim": "It is carried out by public higher education institutions, not at the education ministry [S1].",
+            "source_ids": [
+              "S1"
+            ],
+            "verdict": "partially_supported",
+            "evidence_quote": "is carried out, upon application, by public higher education institutions covering at least one of the areas of education to which the foreign study programme falls.",
+            "problem": "S1 says the ministry decides when no public institution covers the area of education and also acts as the appeal body, so 'not at the education ministry' drops those conditions.",
+            "suggested_fix": "Rephrase as: 'It is normally carried out by a public higher education institution covering your area of education; the ministry decides only in rare cases and handles appeals.'",
+            "by": "model"
+          },
+          {
+            "section": 4,
+            "claim": "The fee is CZK 3,000, paid once the procedure starts [S1].",
+            "source_ids": [
+              "S1"
+            ],
+            "verdict": "supported",
+            "evidence_quote": "Once the nostrification procedure itself has been initiated, a fee of CZK 3,000 is paid according to the instructions of the designated administrative authority",
+            "problem": "",
+            "suggested_fix": "",
+            "by": "model"
+          },
+          {
+            "section": 4,
+            "claim": "Recognition is mainly needed for further study in the Czech Republic [S1]",
+            "source_ids": [
+              "S1"
+            ],
+            "verdict": "supported",
+            "evidence_quote": "The official recognition may be required only in cases that are stated in law (primarily for purpose of further study in Czech Republic).",
+            "problem": "",
+            "suggested_fix": "",
+            "by": "model"
+          },
+          {
+            "section": 5,
+            "claim": "Start from the dormitory or shared-flat range of about 500 to 800 euros a month [S4].",
+            "source_ids": [
+              "S4"
+            ],
+            "verdict": "supported",
+            "evidence_quote": "Around 500 to 800 euros (EUR) a month for basic living costs, if you live in a student dormitory or shared flat.",
+            "problem": "",
+            "suggested_fix": "",
+            "by": "model"
+          }
+        ],
+        "issues": [
+          {
+            "section": 1,
+            "claim": "The visa process asks you to prove you have money before you arrive.",
+            "source_ids": [],
+            "verdict": "uncited",
+            "evidence_quote": "",
+            "problem": "This checkable claim has no citation, although S4 and S5 both describe the proof-of-funds requirement.",
+            "suggested_fix": "Add a citation, for example [S5], which states that non-EU students applying for a long-stay study visa must prove they can support themselves.",
+            "by": "model"
+          },
+          {
+            "section": 3,
+            "claim": "Multiplying that monthly range by 12 gives roughly 6,000 to 9,600 euros a year before tuition and insurance [S4].",
+            "source_ids": [
+              "S4"
+            ],
+            "verdict": "partially_supported",
+            "evidence_quote": "Around 500 to 800 euros (EUR) a month for basic living costs, if you live in a student dormitory or shared flat.",
+            "problem": "S4 gives only the monthly range; the arithmetic is correct, but the annual figure is the writer's own calculation and S4 does not state it.",
+            "suggested_fix": "Move the [S4] marker so it cites only the monthly range, and present the 6,000-9,600 EUR yearly figure as your own multiplication.",
+            "by": "model"
+          },
+          {
+            "section": 4,
+            "claim": "These are not three ways of saying the same thing, so don't assume any one of them is the amount that applies to you.",
+            "source_ids": [],
+            "verdict": "uncited",
+            "evidence_quote": "",
+            "problem": "No source makes this comparison, and S2's formula over 12 months (46,950 + 11 × 6,260) comes to exactly 115,810 CZK, so the S2 and S4 figures actually agree; only S5's 124,500 differs.",
+            "suggested_fix": "Explain that S2's per-month formula reproduces S4's 115,810 CZK for a year, and that only S5's roughly 124,500 CZK conflicts with them.",
+            "by": "model"
+          },
+          {
+            "section": 4,
+            "claim": "It is carried out by public higher education institutions, not at the education ministry [S1].",
+            "source_ids": [
+              "S1"
+            ],
+            "verdict": "partially_supported",
+            "evidence_quote": "is carried out, upon application, by public higher education institutions covering at least one of the areas of education to which the foreign study programme falls.",
+            "problem": "S1 says the ministry decides when no public institution covers the area of education and also acts as the appeal body, so 'not at the education ministry' drops those conditions.",
+            "suggested_fix": "Rephrase as: 'It is normally carried out by a public higher education institution covering your area of education; the ministry decides only in rare cases and handles appeals.'",
+            "by": "model"
+          }
+        ]
+      },
+      {
+        "node": "writer",
+        "seconds": 17.3,
+        "agent": "writer",
+        "summary": "revision 2: rewrote section(s) 1, 3, 4"
+      },
+      {
+        "node": "fact_checker",
+        "seconds": 32.3,
+        "agent": "fact_checker",
+        "summary": "round 3: 19 claims checked, 6 problem(s), revision limit reached, open issues go to the editor for removal",
+        "claims": [
+          {
+            "section": 1,
+            "claim": "Czech-taught and English-taught programmes sit in very different price brackets, and that choice shapes the whole budget more than any other.",
+            "source_ids": [],
+            "verdict": "uncited",
+            "evidence_quote": "",
+            "problem": "This comparison of tuition levels is checkable but has no source marker.",
+            "suggested_fix": "Add [S5], which says Czech-taught tuition at public universities is free and English-taught programmes cost CZK 100,000–400,000/year.",
+            "by": "model"
+          },
+          {
+            "section": 1,
+            "claim": "Health insurance is compulsory for most non-EU students, unless a bilateral agreement with your country applies [S3].",
+            "source_ids": [
+              "S3"
+            ],
+            "verdict": "supported",
+            "evidence_quote": "Since 2021, it has been mandatory for foreigners from third countries – including full-time students – to register for health insurance with the private arm of Czechia’s state insurance company, PVZP (unless a bilateral agreement exists).",
+            "problem": "",
+            "suggested_fix": "",
+            "by": "model"
+          },
+          {
+            "section": 1,
+            "claim": "The visa application also requires you to show proof of funds [S4, S5].",
+            "source_ids": [
+              "S4",
+              "S5"
+            ],
+            "verdict": "supported",
+            "evidence_quote": "Non-EU students applying for a long-stay study visa must prove they can support themselves.",
+            "problem": "",
+            "suggested_fix": "",
+            "by": "model"
+          },
+          {
+            "section": 3,
+            "claim": "Since 2021, foreigners from third countries, including full-time students, have had to register for health insurance with PVZP, unless a bilateral agreement exists with their home country [S3].",
+            "source_ids": [
+              "S3"
+            ],
+            "verdict": "supported",
+            "evidence_quote": "Since 2021, it has been mandatory for foreigners from third countries – including full-time students – to register for health insurance with the private arm of Czechia’s state insurance company, PVZP (unless a bilateral agreement exists).",
+            "problem": "",
+            "suggested_fix": "",
+            "by": "model"
+          },
+          {
+            "section": 3,
+            "claim": "For students, comprehensive cover costs over CZK 17,000 for 12 months [S3].",
+            "source_ids": [
+              "S3"
+            ],
+            "verdict": "supported",
+            "evidence_quote": "For students, this costs over CZK 17,000 for 12 months of comprehensive health insurance.",
+            "problem": "",
+            "suggested_fix": "",
+            "by": "model"
+          },
+          {
+            "section": 3,
+            "claim": "In a student dormitory or shared flat, basic living costs run around 500 to 800 euros a month [S4].",
+            "source_ids": [
+              "S4"
+            ],
+            "verdict": "supported",
+            "evidence_quote": "Around 500 to 800 euros (EUR) a month for basic living costs, if you live in a student dormitory or shared flat.",
+            "problem": "",
+            "suggested_fix": "",
+            "by": "model"
+          },
+          {
+            "section": 3,
+            "claim": "A private flat or regular meals out will push that figure higher [S4].",
+            "source_ids": [
+              "S4"
+            ],
+            "verdict": "supported",
+            "evidence_quote": "A whole private flat, Prague or Brno, or eating out often costs more.",
+            "problem": "",
+            "suggested_fix": "",
+            "by": "model"
+          },
+          {
+            "section": 3,
+            "claim": "Most students at the start of their studies will sit in the dormitory or shared-flat range",
+            "source_ids": [],
+            "verdict": "uncited",
+            "evidence_quote": "",
+            "problem": "This claim about what most students do has no source; S4 only says a dormitory or shared flat is usually the cheapest place to start.",
+            "suggested_fix": "Rephrase as 'A student dormitory or shared flat is usually the cheapest place to start [S4]', or drop the claim about most students.",
+            "by": "model"
+          },
+          {
+            "section": 3,
+            "claim": "For a student on an English programme, it comes on top of fees that may already be several thousand euros.",
+            "source_ids": [],
+            "verdict": "uncited",
+            "evidence_quote": "",
+            "problem": "The English-programme fee level is checkable but has no source marker.",
+            "suggested_fix": "Add [S5], which gives English-taught tuition of CZK 100,000–400,000/year (roughly €4,000–16,000).",
+            "by": "model"
+          },
+          {
+            "section": 4,
+            "claim": "One guide cites CZK 115,810 for one year [S4].",
+            "source_ids": [
+              "S4"
+            ],
+            "verdict": "supported",
+            "evidence_quote": "For the visa you must show CZK 115,810 (Czech koruna) for 1 year.",
+            "problem": "",
+            "suggested_fix": "",
+            "by": "model"
+          },
+          {
+            "section": 4,
+            "claim": "Treat it as the ministry's worked example, not a fee.",
+            "source_ids": [
+              "S4"
+            ],
+            "verdict": "supported",
+            "evidence_quote": "This is the Ministry of the Interior's worked example, not a fee.",
+            "problem": "",
+            "suggested_fix": "",
+            "by": "model"
+          },
+          {
+            "section": 4,
+            "claim": "Another source gives 46,950 CZK for the initial period plus 6,260 CZK for each additional full month [S2].",
+            "source_ids": [
+              "S2"
+            ],
+            "verdict": "supported",
+            "evidence_quote": "46,950 CZK for the initial period plus 6,260 CZK for each additional full month",
+            "problem": "",
+            "suggested_fix": "",
+            "by": "model"
+          },
+          {
+            "section": 4,
+            "claim": "Over 12 months (the initial period plus 11 additional months), that comes to 115,810 CZK, the same total [S2, S4].",
+            "source_ids": [
+              "S2",
+              "S4"
+            ],
+            "verdict": "partially_supported",
+            "evidence_quote": "46,950 CZK for the initial period plus 6,260 CZK for each additional full month",
+            "problem": "The arithmetic is correct, but neither source says the initial period is one month or that the S2 formula yields S4's 115,810 figure, so the reconciliation is the writer's own inference.",
+            "suggested_fix": "Label it as your own calculation, e.g. 'If the initial period is one month, our arithmetic gives 115,810 CZK, matching S4', or confirm the length of the initial period with an official source.",
+            "by": "model"
+          },
+          {
+            "section": 4,
+            "claim": "Only one guide differs, putting the figure at roughly CZK 124,500 for the year [S5].",
+            "source_ids": [
+              "S5"
+            ],
+            "verdict": "supported",
+            "evidence_quote": "The Ministry of the Interior (MV ČR) sets the figure at roughly CZK 124,500 for the year",
+            "problem": "",
+            "suggested_fix": "",
+            "by": "model"
+          },
+          {
+            "section": 4,
+            "claim": "The Ministry of the Interior officially has 60 days to decide a student visa, but in practice the wait can be anything from 2 weeks to 7 months [S6].",
+            "source_ids": [
+              "S6"
+            ],
+            "verdict": "supported",
+            "evidence_quote": "Although the MOI officially has 60 days to make the decision, in real life, this can be anything between 2 weeks and 7 months.",
+            "problem": "",
+            "suggested_fix": "",
+            "by": "model"
+          },
+          {
+            "section": 4,
+            "claim": "It is normally carried out by a public higher education institution covering your area of education.",
+            "source_ids": [],
+            "verdict": "uncited",
+            "evidence_quote": "",
+            "problem": "This sentence has no source marker, although S1 supports it.",
+            "suggested_fix": "Add [S1] to the sentence.",
+            "by": "model"
+          },
+          {
+            "section": 4,
+            "claim": "The ministry decides only in rare cases and handles appeals [S1].",
+            "source_ids": [
+              "S1"
+            ],
+            "verdict": "supported",
+            "evidence_quote": "a certain area of education is not covered by any public higher education institution, in which case the Ministry of Education, Youth and Sports (MEYS) decides... The MEYS subsequently serves as an appeal body.",
+            "problem": "",
+            "suggested_fix": "",
+            "by": "model"
+          },
+          {
+            "section": 4,
+            "claim": "The fee is CZK 3,000, paid once the procedure starts [S1].",
+            "source_ids": [
+              "S1"
+            ],
+            "verdict": "supported",
+            "evidence_quote": "Once the nostrification procedure itself has been initiated, a fee of CZK 3,000 is paid according to the instructions of the designated administrative authority",
+            "problem": "",
+            "suggested_fix": "",
+            "by": "model"
+          },
+          {
+            "section": 4,
+            "claim": "Recognition is mainly needed for further study in the Czech Republic [S1].",
+            "source_ids": [
+              "S1"
+            ],
+            "verdict": "supported",
+            "evidence_quote": "The official recognition may be required only in cases that are stated in law (primarily for purpose of further study in Czech Republic).",
+            "problem": "",
+            "suggested_fix": "",
+            "by": "model"
+          }
+        ],
+        "issues": [
+          {
+            "section": 1,
+            "claim": "Czech-taught and English-taught programmes sit in very different price brackets, and that choice shapes the whole budget more than any other.",
+            "source_ids": [],
+            "verdict": "uncited",
+            "evidence_quote": "",
+            "problem": "This comparison of tuition levels is checkable but has no source marker.",
+            "suggested_fix": "Add [S5], which says Czech-taught tuition at public universities is free and English-taught programmes cost CZK 100,000–400,000/year.",
+            "by": "model"
+          },
+          {
+            "section": 3,
+            "claim": "Most students at the start of their studies will sit in the dormitory or shared-flat range",
+            "source_ids": [],
+            "verdict": "uncited",
+            "evidence_quote": "",
+            "problem": "This claim about what most students do has no source; S4 only says a dormitory or shared flat is usually the cheapest place to start.",
+            "suggested_fix": "Rephrase as 'A student dormitory or shared flat is usually the cheapest place to start [S4]', or drop the claim about most students.",
+            "by": "model"
+          },
+          {
+            "section": 3,
+            "claim": "For a student on an English programme, it comes on top of fees that may already be several thousand euros.",
+            "source_ids": [],
+            "verdict": "uncited",
+            "evidence_quote": "",
+            "problem": "The English-programme fee level is checkable but has no source marker.",
+            "suggested_fix": "Add [S5], which gives English-taught tuition of CZK 100,000–400,000/year (roughly €4,000–16,000).",
+            "by": "model"
+          },
+          {
+            "section": 4,
+            "claim": "Over 12 months (the initial period plus 11 additional months), that comes to 115,810 CZK, the same total [S2, S4].",
+            "source_ids": [
+              "S2",
+              "S4"
+            ],
+            "verdict": "partially_supported",
+            "evidence_quote": "46,950 CZK for the initial period plus 6,260 CZK for each additional full month",
+            "problem": "The arithmetic is correct, but neither source says the initial period is one month or that the S2 formula yields S4's 115,810 figure, so the reconciliation is the writer's own inference.",
+            "suggested_fix": "Label it as your own calculation, e.g. 'If the initial period is one month, our arithmetic gives 115,810 CZK, matching S4', or confirm the length of the initial period with an official source.",
+            "by": "model"
+          },
+          {
+            "section": 4,
+            "claim": "It is normally carried out by a public higher education institution covering your area of education.",
+            "source_ids": [],
+            "verdict": "uncited",
+            "evidence_quote": "",
+            "problem": "This sentence has no source marker, although S1 supports it.",
+            "suggested_fix": "Add [S1] to the sentence.",
+            "by": "model"
+          },
+          {
+            "section": 3,
+            "claim": "Multiply that monthly range by 12 and you get roughly 6,000 to 9,600 euros a year, before tuition and insurance.",
+            "source_ids": [],
+            "verdict": "uncited",
+            "evidence_quote": "",
+            "problem": "The sentence states a figure or date without a citation.",
+            "suggested_fix": "Add the source that supports the figure, or remove the figure.",
+            "by": "code"
+          }
+        ]
+      },
+      {
+        "node": "editor",
+        "seconds": 17.2,
+        "agent": "editor",
+        "summary": "1168 to 1092 words in 1 attempt(s)"
+      },
+      {
+        "node": "seo",
+        "seconds": 7.4,
+        "agent": "seo",
+        "summary": "slug 'czech-republic-study-costs-non-eu'"
+      }
+    ]
+  }
+]
