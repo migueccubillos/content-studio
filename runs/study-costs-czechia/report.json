@@ -1,0 +1,944 @@
+[
+  {
+    "phase": "run",
+    "started": "2026-12-20T15:38:55+00:00",
+    "seconds": 234.3,
+    "trace_url": "https://smith.langchain.com/public/73605120-efc4-4dd3-bbb5-12b73107cc9a/r",
+    "models": {
+      "researcher": "claude-haiku-5-5",
+      "outliner": "claude-sonnet-5-5",
+      "writer": "claude-sonnet-5-5",
+      "fact_checker": "claude-opus-5-5",
+      "editor": "claude-sonnet-5-5",
+      "seo": "claude-haiku-5-5"
+    },
+    "usage": {
+      "claude-haiku-5-5": {
+        "input_tokens": 76644,
+        "output_tokens": 6697
+      },
+      "claude-sonnet-5-5": {
+        "input_tokens": 41150,
+        "output_tokens": 13707
+      },
+      "claude-opus-5-5": {
+        "input_tokens": 52238,
+        "output_tokens": 14502
+      }
+    },
+    "events": [
+      {
+        "node": "researcher",
+        "seconds": 23.1,
+        "agent": "researcher",
+        "summary": "36 search hits, 12 pages read, 5 sources kept, 0 facts dropped because their quote was not on the page"
+      },
+      {
+        "node": "outliner",
+        "seconds": 14.9,
+        "agent": "outliner",
+        "summary": "5 sections planned, 0 key claims removed for having no valid source"
+      },
+      {
+        "node": "writer",
+        "seconds": 29.3,
+        "agent": "writer",
+        "summary": "first draft: 5 sections, 1080 words"
+      },
+      {
+        "node": "fact_checker",
+        "seconds": 48.4,
+        "agent": "fact_checker",
+        "summary": "round 1: 26 claims checked, 6 problem(s), sent back to the writer",
+        "claims": [
+          {
+            "section": 1,
+            "claim": "Degree programmes taught in Czech at public universities are tuition-free for students of any nationality [S1], so non-EU students qualify too.",
+            "source_ids": [
+              "S1"
+            ],
+            "verdict": "supported",
+            "evidence_quote": "At Czech public universities, degree programmes taught in Czech are tuition-free for students of any nationality.",
+            "problem": "",
+            "suggested_fix": "",
+            "by": "model"
+          },
+          {
+            "section": 1,
+            "claim": "The law requires public universities to charge tuition for degrees taught in a foreign language [S2], and that includes English.",
+            "source_ids": [
+              "S2"
+            ],
+            "verdict": "supported",
+            "evidence_quote": "the law requires public universities to charge tuition for degrees taught in a foreign language",
+            "problem": "",
+            "suggested_fix": "",
+            "by": "model"
+          },
+          {
+            "section": 2,
+            "claim": "For bachelor's and master's programmes, English-taught fees are usually €2,000 to €6,000 a year (about $2,271 to $6,813) [S2].",
+            "source_ids": [
+              "S2"
+            ],
+            "verdict": "supported",
+            "evidence_quote": "For bachelor's and master's programmes this is usually $2,271 (€2,000) to $6,813 (€6,000) a year",
+            "problem": "",
+            "suggested_fix": "",
+            "by": "model"
+          },
+          {
+            "section": 2,
+            "claim": "Another guide puts the typical range wider, at €2,000 to €10,000 a year [S5].",
+            "source_ids": [
+              "S5"
+            ],
+            "verdict": "supported",
+            "evidence_quote": "English-language programs typically cost 2,000–10,000 EUR/year.",
+            "problem": "",
+            "suggested_fix": "",
+            "by": "model"
+          },
+          {
+            "section": 2,
+            "claim": "English-taught medicine costs €12,500 to €24,250 a year (about $14,194 to $27,536) [S2].",
+            "source_ids": [
+              "S2"
+            ],
+            "verdict": "supported",
+            "evidence_quote": "$14,194 (€12,500) to $27,536 (€24,250) for medicine",
+            "problem": "",
+            "suggested_fix": "",
+            "by": "model"
+          },
+          {
+            "section": 2,
+            "claim": "That is possible only under international agreements, EU programmes, cooperation with foreign universities and government scholarships [S2].",
+            "source_ids": [
+              "S2"
+            ],
+            "verdict": "supported",
+            "evidence_quote": "Waivers are possible only under international agreements, EU programmes, cooperation with foreign universities and government scholarships.",
+            "problem": "",
+            "suggested_fix": "",
+            "by": "model"
+          },
+          {
+            "section": 2,
+            "claim": "The main advantage of English-taught study is that you start without a language year [S2].",
+            "source_ids": [
+              "S2"
+            ],
+            "verdict": "supported",
+            "evidence_quote": "The main advantage is starting without a language year.",
+            "problem": "",
+            "suggested_fix": "",
+            "by": "model"
+          },
+          {
+            "section": 3,
+            "claim": "A one-year university Czech preparatory course costs about $2,790 to $7,860 (CZK 60,000 to 169,000) [S1].",
+            "source_ids": [
+              "S1"
+            ],
+            "verdict": "supported",
+            "evidence_quote": "A one-year university Czech course costs $2,790–7,860 (CZK 60,000–169,000)",
+            "problem": "",
+            "suggested_fix": "",
+            "by": "model"
+          },
+          {
+            "section": 3,
+            "claim": "Charles University's preparatory year, described as the best established, costs roughly €4,000 to €5,500 [S3].",
+            "source_ids": [
+              "S3"
+            ],
+            "verdict": "supported",
+            "evidence_quote": "The best-established is Charles University's, at roughly €4,000-5,500 for the year",
+            "problem": "",
+            "suggested_fix": "",
+            "by": "model"
+          },
+          {
+            "section": 3,
+            "claim": "That is comparable to a year or two of fees on the English-taught route, so the language year is where the \"free\" degree has its price.",
+            "source_ids": [],
+            "verdict": "uncited",
+            "evidence_quote": "",
+            "problem": "The comparison has no citation, and S1's 'one or two years of that tuition' comparison refers to an extra year of living costs, not the preparatory course fee.",
+            "suggested_fix": "Either cite S2's fee range and say the course costs roughly one year of a typical English-taught fee, or note (citing S1) that the extra year of living costs is what makes the routes comparable.",
+            "by": "model"
+          },
+          {
+            "section": 3,
+            "claim": "Non-Slavic speakers should plan on 12 to 18 months of committed study to reach exam-ready B2 Czech [S3].",
+            "source_ids": [
+              "S3"
+            ],
+            "verdict": "supported",
+            "evidence_quote": "Plan on 12-18 months of committed study to reach exam-ready B2.",
+            "problem": "",
+            "suggested_fix": "",
+            "by": "model"
+          },
+          {
+            "section": 3,
+            "claim": "Finish a free Czech-taught degree on time and you pay zero tuition for its entire duration [S3].",
+            "source_ids": [
+              "S3"
+            ],
+            "verdict": "supported",
+            "evidence_quote": "Finish your free Czech-taught degree on time and you pay zero tuition for its entire duration.",
+            "problem": "",
+            "suggested_fix": "",
+            "by": "model"
+          },
+          {
+            "section": 3,
+            "claim": "After the free period, a public university must charge at least CZK 7,917 (about $370) for every started six months [S1].",
+            "source_ids": [
+              "S1"
+            ],
+            "verdict": "supported",
+            "evidence_quote": "after that the university must charge at least $370 (CZK 7,917) for every started six months",
+            "problem": "",
+            "suggested_fix": "",
+            "by": "model"
+          },
+          {
+            "section": 3,
+            "claim": "A single extra semester, or even a few extra weeks that start a new half-year, would trigger that charge.",
+            "source_ids": [],
+            "verdict": "uncited",
+            "evidence_quote": "",
+            "problem": "Uncited, and misleading next to 'on time': per S1 the free period is the standard length plus one year, so an extra semester beyond the standard length does not trigger the fee; only time beyond that extra year does, and the rector may reduce or waive it.",
+            "suggested_fix": "Rewrite as: 'Once you pass the standard length plus one year, every started half-year, even by a few weeks, costs at least CZK 7,917 [S1],' and optionally mention the possible waiver on appeal [S1].",
+            "by": "model"
+          },
+          {
+            "section": 4,
+            "claim": "One guide puts living costs between CZK 15,000 and 25,000 per month, depending on your city [S4].",
+            "source_ids": [
+              "S4"
+            ],
+            "verdict": "supported",
+            "evidence_quote": "Living costs land between CZK 15,000 and 25,000 per month depending on your city.",
+            "problem": "",
+            "suggested_fix": "",
+            "by": "model"
+          },
+          {
+            "section": 4,
+            "claim": "The government portal Study in Czechia budgets €500 to €800 a month (about $570 to $910) [S1].",
+            "source_ids": [
+              "S1"
+            ],
+            "verdict": "supported",
+            "evidence_quote": "the government portal Study in Czechia budgets $570–910 (€500–800) a month for living",
+            "problem": "",
+            "suggested_fix": "",
+            "by": "model"
+          },
+          {
+            "section": 4,
+            "claim": "Commercial comprehensive cover for non-EU students costs CZK 6,000 to 18,000 per year and is mandatory for the visa [S4].",
+            "source_ids": [
+              "S4"
+            ],
+            "verdict": "supported",
+            "evidence_quote": "Commercial comprehensive cover runs CZK 6,000–18,000/year and is mandatory for your visa.",
+            "problem": "",
+            "suggested_fix": "",
+            "by": "model"
+          },
+          {
+            "section": 4,
+            "claim": "The amount is a multiple of the subsistence minimum, not a fixed sum: 15 times for a stay over 30 days, plus 2 times for each full month [S5].",
+            "source_ids": [
+              "S5"
+            ],
+            "verdict": "supported",
+            "evidence_quote": "a multiple of the subsistence minimum set by § 13(1)(a) of Act 326/1999 — 15x for a stay over 30 days plus a further 2x for each full month — not a fixed annual sum",
+            "problem": "",
+            "suggested_fix": "",
+            "by": "model"
+          },
+          {
+            "section": 4,
+            "claim": "One gives CZK 115,810 (about $5,390) [S1]",
+            "source_ids": [
+              "S1"
+            ],
+            "verdict": "supported",
+            "evidence_quote": "the visa requires $5,390 (CZK 115,810) per year",
+            "problem": "",
+            "suggested_fix": "",
+            "by": "model"
+          },
+          {
+            "section": 4,
+            "claim": "while another says roughly CZK 124,500 [S4]",
+            "source_ids": [
+              "S4"
+            ],
+            "verdict": "supported",
+            "evidence_quote": "sets the figure at roughly CZK 124,500 for the year",
+            "problem": "",
+            "suggested_fix": "",
+            "by": "model"
+          },
+          {
+            "section": 4,
+            "claim": "This is money for your living costs, not an extra payment [S1]",
+            "source_ids": [
+              "S1"
+            ],
+            "verdict": "supported",
+            "evidence_quote": "which is the same living money, not an extra payment",
+            "problem": "",
+            "suggested_fix": "",
+            "by": "model"
+          },
+          {
+            "section": 4,
+            "claim": "Students have free access to the labour market and may work without an additional work permit [S5].",
+            "source_ids": [
+              "S5"
+            ],
+            "verdict": "supported",
+            "evidence_quote": "Students have FREE ACCESS to the labour market and may work without an additional work permit",
+            "problem": "",
+            "suggested_fix": "",
+            "by": "model"
+          },
+          {
+            "section": 4,
+            "claim": "That may help with day-to-day costs, but nothing in these sources says how much it would bring in.",
+            "source_ids": [],
+            "verdict": "unsupported",
+            "evidence_quote": "",
+            "problem": "This misstates the sources: S4 gives student pay of CZK 130–200/hour, about CZK 11,000–17,000/month gross at 20 hours a week, and S1 gives similar wage figures.",
+            "suggested_fix": "Replace with the S4 figures (e.g. 'typical student jobs pay CZK 130–200/hour, roughly CZK 11,000–17,000/month gross at 20 hours a week [S4]') and keep the warning, citing S1, that the visa requires proof of funds upfront.",
+            "by": "model"
+          },
+          {
+            "section": 5,
+            "claim": "If you start from zero, plan for the longer end of the 12 to 18 months [S3].",
+            "source_ids": [
+              "S3"
+            ],
+            "verdict": "partially_supported",
+            "evidence_quote": "Non-Slavic speakers - English, Arabic, Hindi, Mandarin, Turkish, Spanish - meet a genuinely new language... Plan on 12-18 months of committed study to reach exam-ready B2.",
+            "problem": "S3 gives 12–18 months only for non-Slavic speakers; for Slavic speakers it gives roughly 6–9 months to B2, so the range is not universal for anyone starting from zero.",
+            "suggested_fix": "Say: 'If your first language is not Slavic, plan for the longer end of 12 to 18 months; Slavic speakers may need about 6 to 9 months [S3].'",
+            "by": "model"
+          },
+          {
+            "section": 5,
+            "claim": "Then add a buffer for a late finish, since extra half-years trigger the minimum charge [S1].",
+            "source_ids": [
+              "S1"
+            ],
+            "verdict": "partially_supported",
+            "evidence_quote": "The free period covers the standard length of the programme plus one year; after that the university must charge at least $370 (CZK 7,917) for every started six months.",
+            "problem": "The draft drops the condition that the charge applies only after the standard length plus one free year.",
+            "suggested_fix": "Write: 'since half-years beyond the standard length plus one year trigger the minimum charge [S1].'",
+            "by": "model"
+          },
+          {
+            "section": 5,
+            "claim": "They are the same either way, so they will not decide the comparison.",
+            "source_ids": [],
+            "verdict": "uncited",
+            "evidence_quote": "",
+            "problem": "Uncited and contradicted by S1: the Czech route adds a preparatory year of living costs (4 years versus 3), and S1 says this extra year is a deciding factor.",
+            "suggested_fix": "Replace with: 'The yearly amounts are the same, but the Czech route adds an extra year of living costs, which S1 notes can cost about as much as one or two years of low English-taught tuition [S1].'",
+            "by": "model"
+          }
+        ],
+        "issues": [
+          {
+            "section": 3,
+            "claim": "That is comparable to a year or two of fees on the English-taught route, so the language year is where the \"free\" degree has its price.",
+            "source_ids": [],
+            "verdict": "uncited",
+            "evidence_quote": "",
+            "problem": "The comparison has no citation, and S1's 'one or two years of that tuition' comparison refers to an extra year of living costs, not the preparatory course fee.",
+            "suggested_fix": "Either cite S2's fee range and say the course costs roughly one year of a typical English-taught fee, or note (citing S1) that the extra year of living costs is what makes the routes comparable.",
+            "by": "model"
+          },
+          {
+            "section": 3,
+            "claim": "A single extra semester, or even a few extra weeks that start a new half-year, would trigger that charge.",
+            "source_ids": [],
+            "verdict": "uncited",
+            "evidence_quote": "",
+            "problem": "Uncited, and misleading next to 'on time': per S1 the free period is the standard length plus one year, so an extra semester beyond the standard length does not trigger the fee; only time beyond that extra year does, and the rector may reduce or waive it.",
+            "suggested_fix": "Rewrite as: 'Once you pass the standard length plus one year, every started half-year, even by a few weeks, costs at least CZK 7,917 [S1],' and optionally mention the possible waiver on appeal [S1].",
+            "by": "model"
+          },
+          {
+            "section": 4,
+            "claim": "That may help with day-to-day costs, but nothing in these sources says how much it would bring in.",
+            "source_ids": [],
+            "verdict": "unsupported",
+            "evidence_quote": "",
+            "problem": "This misstates the sources: S4 gives student pay of CZK 130–200/hour, about CZK 11,000–17,000/month gross at 20 hours a week, and S1 gives similar wage figures.",
+            "suggested_fix": "Replace with the S4 figures (e.g. 'typical student jobs pay CZK 130–200/hour, roughly CZK 11,000–17,000/month gross at 20 hours a week [S4]') and keep the warning, citing S1, that the visa requires proof of funds upfront.",
+            "by": "model"
+          },
+          {
+            "section": 5,
+            "claim": "If you start from zero, plan for the longer end of the 12 to 18 months [S3].",
+            "source_ids": [
+              "S3"
+            ],
+            "verdict": "partially_supported",
+            "evidence_quote": "Non-Slavic speakers - English, Arabic, Hindi, Mandarin, Turkish, Spanish - meet a genuinely new language... Plan on 12-18 months of committed study to reach exam-ready B2.",
+            "problem": "S3 gives 12–18 months only for non-Slavic speakers; for Slavic speakers it gives roughly 6–9 months to B2, so the range is not universal for anyone starting from zero.",
+            "suggested_fix": "Say: 'If your first language is not Slavic, plan for the longer end of 12 to 18 months; Slavic speakers may need about 6 to 9 months [S3].'",
+            "by": "model"
+          },
+          {
+            "section": 5,
+            "claim": "Then add a buffer for a late finish, since extra half-years trigger the minimum charge [S1].",
+            "source_ids": [
+              "S1"
+            ],
+            "verdict": "partially_supported",
+            "evidence_quote": "The free period covers the standard length of the programme plus one year; after that the university must charge at least $370 (CZK 7,917) for every started six months.",
+            "problem": "The draft drops the condition that the charge applies only after the standard length plus one free year.",
+            "suggested_fix": "Write: 'since half-years beyond the standard length plus one year trigger the minimum charge [S1].'",
+            "by": "model"
+          },
+          {
+            "section": 5,
+            "claim": "They are the same either way, so they will not decide the comparison.",
+            "source_ids": [],
+            "verdict": "uncited",
+            "evidence_quote": "",
+            "problem": "Uncited and contradicted by S1: the Czech route adds a preparatory year of living costs (4 years versus 3), and S1 says this extra year is a deciding factor.",
+            "suggested_fix": "Replace with: 'The yearly amounts are the same, but the Czech route adds an extra year of living costs, which S1 notes can cost about as much as one or two years of low English-taught tuition [S1].'",
+            "by": "model"
+          }
+        ]
+      },
+      {
+        "node": "writer",
+        "seconds": 24.0,
+        "agent": "writer",
+        "summary": "revision 1: rewrote section(s) 3, 4, 5"
+      },
+      {
+        "node": "fact_checker",
+        "seconds": 34.3,
+        "agent": "fact_checker",
+        "summary": "round 2: 22 claims checked, 4 problem(s), sent back to the writer",
+        "claims": [
+          {
+            "section": 3,
+            "claim": "A one-year university Czech preparatory course costs about $2,790 to $7,860 (CZK 60,000 to 169,000) [S1].",
+            "source_ids": [
+              "S1"
+            ],
+            "verdict": "supported",
+            "evidence_quote": "A one-year university Czech course costs $2,790–7,860 (CZK 60,000–169,000)",
+            "problem": "",
+            "suggested_fix": "",
+            "by": "model"
+          },
+          {
+            "section": 3,
+            "claim": "Charles University's preparatory year, described as the best established, costs roughly €4,000 to €5,500 [S3].",
+            "source_ids": [
+              "S3"
+            ],
+            "verdict": "supported",
+            "evidence_quote": "The best-established is Charles University’s, at roughly €4,000-5,500 for the year",
+            "problem": "",
+            "suggested_fix": "",
+            "by": "model"
+          },
+          {
+            "section": 3,
+            "claim": "That sits inside the €2,000 to €6,000 a year that English-taught bachelor's and master's programmes usually charge [S2].",
+            "source_ids": [
+              "S2"
+            ],
+            "verdict": "supported",
+            "evidence_quote": "For bachelor's and master's programmes this is usually $2,271 (€2,000) to $6,813 (€6,000) a year",
+            "problem": "",
+            "suggested_fix": "",
+            "by": "model"
+          },
+          {
+            "section": 3,
+            "claim": "Non-Slavic speakers should plan on 12 to 18 months of committed study to reach exam-ready B2 Czech [S3].",
+            "source_ids": [
+              "S3"
+            ],
+            "verdict": "supported",
+            "evidence_quote": "Plan on 12-18 months of committed study to reach exam-ready B2.",
+            "problem": "",
+            "suggested_fix": "",
+            "by": "model"
+          },
+          {
+            "section": 3,
+            "claim": "Finish a free Czech-taught degree on time and you pay zero tuition for its entire duration [S3].",
+            "source_ids": [
+              "S3"
+            ],
+            "verdict": "supported",
+            "evidence_quote": "Finish your free Czech-taught degree on time and you pay zero tuition for its entire duration.",
+            "problem": "",
+            "suggested_fix": "",
+            "by": "model"
+          },
+          {
+            "section": 3,
+            "claim": "Once you pass the standard length of the programme plus one year, every started half-year, even by a few weeks, costs at least CZK 7,917 (about $370) [S1].",
+            "source_ids": [
+              "S1"
+            ],
+            "verdict": "supported",
+            "evidence_quote": "The free period covers the standard length of the programme plus one year; after that the university must charge at least $370 (CZK 7,917) for every started six months.",
+            "problem": "",
+            "suggested_fix": "",
+            "by": "model"
+          },
+          {
+            "section": 3,
+            "claim": "The rector may reduce or waive this charge on appeal [S1].",
+            "source_ids": [
+              "S1"
+            ],
+            "verdict": "supported",
+            "evidence_quote": "On appeal, the rector may reduce or waive the fee",
+            "problem": "",
+            "suggested_fix": "",
+            "by": "model"
+          },
+          {
+            "section": 4,
+            "claim": "These costs are the same whether you study in Czech or English, so they belong in both budgets.",
+            "source_ids": [],
+            "verdict": "uncited",
+            "evidence_quote": "",
+            "problem": "Checkable claim with no source marker, although S1 states it.",
+            "suggested_fix": "Add [S1], which says \"Living costs do not depend on whether your programme is free.\"",
+            "by": "model"
+          },
+          {
+            "section": 4,
+            "claim": "One guide puts living costs between CZK 15,000 and 25,000 per month, depending on your city [S4].",
+            "source_ids": [
+              "S4"
+            ],
+            "verdict": "supported",
+            "evidence_quote": "Living costs land between CZK 15,000 and 25,000 per month depending on your city.",
+            "problem": "",
+            "suggested_fix": "",
+            "by": "model"
+          },
+          {
+            "section": 4,
+            "claim": "The government portal Study in Czechia budgets €500 to €800 a month (about $570 to $910) [S1].",
+            "source_ids": [
+              "S1"
+            ],
+            "verdict": "supported",
+            "evidence_quote": "the government portal Study in Czechia budgets $570–910 (€500–800) a month for living",
+            "problem": "",
+            "suggested_fix": "",
+            "by": "model"
+          },
+          {
+            "section": 4,
+            "claim": "Prague will likely sit at the upper end and smaller cities lower, but check actual rent in your target city.",
+            "source_ids": [],
+            "verdict": "uncited",
+            "evidence_quote": "",
+            "problem": "Comparison of city costs has no source marker.",
+            "suggested_fix": "Cite [S4], which gives Prague at CZK 18,000–25,000 and Brno, Olomouc and Ostrava at CZK 14,000–20,000 a month.",
+            "by": "model"
+          },
+          {
+            "section": 4,
+            "claim": "Commercial comprehensive cover for non-EU students costs CZK 6,000 to 18,000 per year and is mandatory for the visa [S4].",
+            "source_ids": [
+              "S4"
+            ],
+            "verdict": "supported",
+            "evidence_quote": "Health insurance for non-EU students: Commercial comprehensive cover runs CZK 6,000–18,000/year and is mandatory for your visa.",
+            "problem": "",
+            "suggested_fix": "",
+            "by": "model"
+          },
+          {
+            "section": 4,
+            "claim": "The amount is a multiple of the subsistence minimum, not a fixed sum: 15 times for a stay over 30 days, plus 2 times for each full month [S5].",
+            "source_ids": [
+              "S5"
+            ],
+            "verdict": "supported",
+            "evidence_quote": "a multiple of the subsistence minimum set by § 13(1)(a) of Act 326/1999 — 15x for a stay over 30 days plus a further 2x for each full month — not a fixed annual sum",
+            "problem": "",
+            "suggested_fix": "",
+            "by": "model"
+          },
+          {
+            "section": 4,
+            "claim": "One gives CZK 115,810 (about $5,390) [S1]",
+            "source_ids": [
+              "S1"
+            ],
+            "verdict": "supported",
+            "evidence_quote": "the visa requires $5,390 (CZK 115,810) per year",
+            "problem": "",
+            "suggested_fix": "",
+            "by": "model"
+          },
+          {
+            "section": 4,
+            "claim": "while another says roughly CZK 124,500 [S4]",
+            "source_ids": [
+              "S4"
+            ],
+            "verdict": "supported",
+            "evidence_quote": "The Ministry of the Interior (MV ČR) sets the figure at roughly CZK 124,500 for the year",
+            "problem": "",
+            "suggested_fix": "",
+            "by": "model"
+          },
+          {
+            "section": 4,
+            "claim": "This is money for your living costs, not an extra payment [S1]",
+            "source_ids": [
+              "S1"
+            ],
+            "verdict": "supported",
+            "evidence_quote": "which is the same living money, not an extra payment",
+            "problem": "",
+            "suggested_fix": "",
+            "by": "model"
+          },
+          {
+            "section": 4,
+            "claim": "Students have free access to the labour market and may work without an additional work permit [S5].",
+            "source_ids": [
+              "S5"
+            ],
+            "verdict": "supported",
+            "evidence_quote": "Students have FREE ACCESS to the labour market and may work without an additional work permit",
+            "problem": "",
+            "suggested_fix": "",
+            "by": "model"
+          },
+          {
+            "section": 4,
+            "claim": "The visa itself requires you to show living money [S1]",
+            "source_ids": [
+              "S1"
+            ],
+            "verdict": "supported",
+            "evidence_quote": "the visa requires proof of funds upfront",
+            "problem": "",
+            "suggested_fix": "",
+            "by": "model"
+          },
+          {
+            "section": 5,
+            "claim": "If your first language is not Slavic, plan for 12 to 18 months of committed study to reach exam-ready B2 [S3].",
+            "source_ids": [
+              "S3"
+            ],
+            "verdict": "supported",
+            "evidence_quote": "Non-Slavic speakers - English, Arabic, Hindi, Mandarin, Turkish, Spanish - ... Plan on 12-18 months of committed study to reach exam-ready B2.",
+            "problem": "",
+            "suggested_fix": "",
+            "by": "model"
+          },
+          {
+            "section": 5,
+            "claim": "once the free period ends, a public university must charge at least CZK 7,917 for every started six months [S1]",
+            "source_ids": [
+              "S1"
+            ],
+            "verdict": "supported",
+            "evidence_quote": "after that the university must charge at least $370 (CZK 7,917) for every started six months",
+            "problem": "",
+            "suggested_fix": "",
+            "by": "model"
+          },
+          {
+            "section": 5,
+            "claim": "The yearly amounts are the same on both routes, but the Czech route adds a language year, and that means an extra year of living costs on top of the course fee.",
+            "source_ids": [],
+            "verdict": "uncited",
+            "evidence_quote": "",
+            "problem": "Checkable claim with no source marker, although S1 states it.",
+            "suggested_fix": "Add [S1], which compares 4 years of living costs on the Czech route with 3 on the English route and notes that \"an extra year of living costs about as much as one or two years of that tuition.\"",
+            "by": "model"
+          },
+          {
+            "section": 5,
+            "claim": "If you already speak some Czech, or can learn it before you apply, the Czech-taught route is likely cheaper over a full degree. If speed matters more, the English-taught fee buys you a year.",
+            "source_ids": [],
+            "verdict": "uncited",
+            "evidence_quote": "",
+            "problem": "Cost and time comparison has no source marker.",
+            "suggested_fix": "Cite [S1], which says \"the English route wins on time\" and that the Czech route wins with a cheaper course. Also cite [S2], which says the English route saves a year.",
+            "by": "model"
+          }
+        ],
+        "issues": [
+          {
+            "section": 4,
+            "claim": "These costs are the same whether you study in Czech or English, so they belong in both budgets.",
+            "source_ids": [],
+            "verdict": "uncited",
+            "evidence_quote": "",
+            "problem": "Checkable claim with no source marker, although S1 states it.",
+            "suggested_fix": "Add [S1], which says \"Living costs do not depend on whether your programme is free.\"",
+            "by": "model"
+          },
+          {
+            "section": 4,
+            "claim": "Prague will likely sit at the upper end and smaller cities lower, but check actual rent in your target city.",
+            "source_ids": [],
+            "verdict": "uncited",
+            "evidence_quote": "",
+            "problem": "Comparison of city costs has no source marker.",
+            "suggested_fix": "Cite [S4], which gives Prague at CZK 18,000–25,000 and Brno, Olomouc and Ostrava at CZK 14,000–20,000 a month.",
+            "by": "model"
+          },
+          {
+            "section": 5,
+            "claim": "The yearly amounts are the same on both routes, but the Czech route adds a language year, and that means an extra year of living costs on top of the course fee.",
+            "source_ids": [],
+            "verdict": "uncited",
+            "evidence_quote": "",
+            "problem": "Checkable claim with no source marker, although S1 states it.",
+            "suggested_fix": "Add [S1], which compares 4 years of living costs on the Czech route with 3 on the English route and notes that \"an extra year of living costs about as much as one or two years of that tuition.\"",
+            "by": "model"
+          },
+          {
+            "section": 5,
+            "claim": "If you already speak some Czech, or can learn it before you apply, the Czech-taught route is likely cheaper over a full degree. If speed matters more, the English-taught fee buys you a year.",
+            "source_ids": [],
+            "verdict": "uncited",
+            "evidence_quote": "",
+            "problem": "Cost and time comparison has no source marker.",
+            "suggested_fix": "Cite [S1], which says \"the English route wins on time\" and that the Czech route wins with a cheaper course. Also cite [S2], which says the English route saves a year.",
+            "by": "model"
+          }
+        ]
+      },
+      {
+        "node": "writer",
+        "seconds": 16.8,
+        "agent": "writer",
+        "summary": "revision 2: rewrote section(s) 4, 5"
+      },
+      {
+        "node": "fact_checker",
+        "seconds": 21.9,
+        "agent": "fact_checker",
+        "summary": "round 3: 14 claims checked, 1 problem(s), revision limit reached, open issues go to the editor for removal",
+        "claims": [
+          {
+            "section": 4,
+            "claim": "One guide puts living costs between CZK 15,000 and 25,000 per month, depending on your city [S4].",
+            "source_ids": [
+              "S4"
+            ],
+            "verdict": "supported",
+            "evidence_quote": "Living costs land between CZK 15,000 and 25,000 per month depending on your city.",
+            "problem": "",
+            "suggested_fix": "",
+            "by": "model"
+          },
+          {
+            "section": 4,
+            "claim": "The government portal Study in Czechia budgets €500 to €800 a month (about $570 to $910) [S1].",
+            "source_ids": [
+              "S1"
+            ],
+            "verdict": "supported",
+            "evidence_quote": "the government portal Study in Czechia budgets $570–910 (€500–800) a month for living.",
+            "problem": "",
+            "suggested_fix": "",
+            "by": "model"
+          },
+          {
+            "section": 4,
+            "claim": "Commercial comprehensive cover for non-EU students costs CZK 6,000 to 18,000 per year and is mandatory for the visa [S4].",
+            "source_ids": [
+              "S4"
+            ],
+            "verdict": "supported",
+            "evidence_quote": "Health insurance for non-EU students: Commercial comprehensive cover runs CZK 6,000–18,000/year and is mandatory for your visa.",
+            "problem": "",
+            "suggested_fix": "",
+            "by": "model"
+          },
+          {
+            "section": 4,
+            "claim": "The amount is a multiple of the subsistence minimum, not a fixed sum: 15 times for a stay over 30 days, plus 2 times for each full month [S5].",
+            "source_ids": [
+              "S5"
+            ],
+            "verdict": "supported",
+            "evidence_quote": "a multiple of the subsistence minimum set by § 13(1)(a) of Act 326/1999 — 15x for a stay over 30 days plus a further 2x for each full month — not a fixed annual sum.",
+            "problem": "",
+            "suggested_fix": "",
+            "by": "model"
+          },
+          {
+            "section": 4,
+            "claim": "One gives CZK 115,810 (about $5,390) [S1]",
+            "source_ids": [
+              "S1"
+            ],
+            "verdict": "supported",
+            "evidence_quote": "Either way, the visa requires $5,390 (CZK 115,810) per year",
+            "problem": "",
+            "suggested_fix": "",
+            "by": "model"
+          },
+          {
+            "section": 4,
+            "claim": "while another says roughly CZK 124,500 [S4]",
+            "source_ids": [
+              "S4"
+            ],
+            "verdict": "supported",
+            "evidence_quote": "The Ministry of the Interior (MV ČR) sets the figure at roughly CZK 124,500 for the year",
+            "problem": "",
+            "suggested_fix": "",
+            "by": "model"
+          },
+          {
+            "section": 4,
+            "claim": "This is money for your living costs, not an extra payment [S1]",
+            "source_ids": [
+              "S1"
+            ],
+            "verdict": "supported",
+            "evidence_quote": "the visa requires $5,390 (CZK 115,810) per year, which is the same living money, not an extra payment.",
+            "problem": "",
+            "suggested_fix": "",
+            "by": "model"
+          },
+          {
+            "section": 4,
+            "claim": "Students have free access to the labour market and may work without an additional work permit [S5].",
+            "source_ids": [
+              "S5"
+            ],
+            "verdict": "supported",
+            "evidence_quote": "Students have FREE ACCESS to the labour market and may work without an additional work permit (ipc.gov.cz).",
+            "problem": "",
+            "suggested_fix": "",
+            "by": "model"
+          },
+          {
+            "section": 4,
+            "claim": "The visa itself requires you to show living money [S1]",
+            "source_ids": [
+              "S1"
+            ],
+            "verdict": "supported",
+            "evidence_quote": "Relying on part-time work alone is risky: the first months go to language and settling in, and the visa requires proof of funds upfront.",
+            "problem": "",
+            "suggested_fix": "",
+            "by": "model"
+          },
+          {
+            "section": 5,
+            "claim": "If your first language is not Slavic, plan for 12 to 18 months of committed study to reach exam-ready B2 [S3].",
+            "source_ids": [
+              "S3"
+            ],
+            "verdict": "supported",
+            "evidence_quote": "Plan on 12-18 months of committed study to reach exam-ready B2.",
+            "problem": "",
+            "suggested_fix": "",
+            "by": "model"
+          },
+          {
+            "section": 5,
+            "claim": "once the free period ends, a public university must charge at least CZK 7,917 for every started six months [S1].",
+            "source_ids": [
+              "S1"
+            ],
+            "verdict": "supported",
+            "evidence_quote": "The free period covers the standard length of the programme plus one year; after that the university must charge at least $370 (CZK 7,917) for every started six months.",
+            "problem": "",
+            "suggested_fix": "",
+            "by": "model"
+          },
+          {
+            "section": 5,
+            "claim": "These are needed on either route, but the Czech route adds a language year, so you also pay for an extra year of living.",
+            "source_ids": [],
+            "verdict": "uncited",
+            "evidence_quote": "",
+            "problem": "This checkable comparison has no source marker, although S1 supports it.",
+            "suggested_fix": "Add [S1], which states that the Czech route's totals include 4 years of living versus 3 and that \"an extra year of living costs about as much as one or two years of that tuition\".",
+            "by": "model"
+          },
+          {
+            "section": 5,
+            "claim": "the Czech-taught route may come out cheaper over a full degree, because the degree itself is tuition-free [S1].",
+            "source_ids": [
+              "S1"
+            ],
+            "verdict": "supported",
+            "evidence_quote": "At Czech public universities, degree programmes taught in Czech are tuition-free for students of any nationality.",
+            "problem": "",
+            "suggested_fix": "",
+            "by": "model"
+          },
+          {
+            "section": 5,
+            "claim": "If speed matters more, the English-taught fee buys you a start without a language year [S2].",
+            "source_ids": [
+              "S2"
+            ],
+            "verdict": "supported",
+            "evidence_quote": "The main advantage is starting without a language year.",
+            "problem": "",
+            "suggested_fix": "",
+            "by": "model"
+          }
+        ],
+        "issues": [
+          {
+            "section": 5,
+            "claim": "These are needed on either route, but the Czech route adds a language year, so you also pay for an extra year of living.",
+            "source_ids": [],
+            "verdict": "uncited",
+            "evidence_quote": "",
+            "problem": "This checkable comparison has no source marker, although S1 supports it.",
+            "suggested_fix": "Add [S1], which states that the Czech route's totals include 4 years of living versus 3 and that \"an extra year of living costs about as much as one or two years of that tuition\".",
+            "by": "model"
+          }
+        ]
+      },
+      {
+        "node": "editor",
+        "seconds": 14.7,
+        "agent": "editor",
+        "summary": "1119 to 1068 words in 1 attempt(s)"
+      },
+      {
+        "node": "seo",
+        "seconds": 6.9,
+        "agent": "seo",
+        "summary": "slug 'czech-republic-study-costs-non-eu-students'"
+      }
+    ]
+  }
+]
