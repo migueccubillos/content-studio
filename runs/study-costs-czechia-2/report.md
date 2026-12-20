@@ -63,3 +63,18 @@ LangSmith trace: https://smith.langchain.com/public/6bfc1502-254e-4423-a870-eab8
   This sentence has no source marker, although S1 supports it.
 - **uncited** (section 3, found by code): "Multiply that monthly range by 12 and you get roughly 6,000 to 9,600 euros a year, before tuition and insurance."  
   The sentence states a figure or date without a citation.
+
+## Resume: 2026-12-20T15:54:49+00:00
+
+LangSmith trace: https://smith.langchain.com/public/11e9587c-7f09-42f6-a834-4e257519b6d5/r
+
+| Agent | Seconds | What happened |
+|---|---:|---|
+| human | 0.0 | asked for changes: 1) Health insurance: remove the statement that students must register with PVZP, the bilateral-agreement advice, and the CZK 17,000 price. They come from an outdated article; students can now choose any authorised insurer. Keep only that insurance is compulsory and comes back every year, and tell readers to compare current prices with several insurers. 2) Proof of funds: over 12 months the formula (the initial amount plus the monthly amount for each additional month) gives exactly CZK 115,810, so say that these two sources agree and that only the third guide gives a different figure. 3) Delete the sentence that says the multiplication is our own arithmetic. |
+| editor | 13.9 | 1092 to 1026 words in 1 attempt(s) |
+| seo | 5.4 | slug 'non-eu-student-cost-czech-republic' |
+
+| Model | Input tokens | Output tokens |
+|---|---:|---:|
+| `claude-sonnet-5-5` | 2,704 | 2,499 |
+| `claude-haiku-5-5` | 2,584 | 1,102 |

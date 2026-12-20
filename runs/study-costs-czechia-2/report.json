@@ -939,5 +939,49 @@
         "summary": "slug 'czech-republic-study-costs-non-eu'"
       }
     ]
+  },
+  {
+    "phase": "resume",
+    "started": "2026-12-20T15:54:49+00:00",
+    "seconds": 19.3,
+    "trace_url": "https://smith.langchain.com/public/11e9587c-7f09-42f6-a834-4e257519b6d5/r",
+    "models": {
+      "researcher": "claude-haiku-5-5",
+      "outliner": "claude-sonnet-5-5",
+      "writer": "claude-sonnet-5-5",
+      "fact_checker": "claude-opus-5-5",
+      "editor": "claude-sonnet-5-5",
+      "seo": "claude-haiku-5-5"
+    },
+    "usage": {
+      "claude-sonnet-5-5": {
+        "input_tokens": 2704,
+        "output_tokens": 2499
+      },
+      "claude-haiku-5-5": {
+        "input_tokens": 2584,
+        "output_tokens": 1102
+      }
+    },
+    "events": [
+      {
+        "node": "human_approval",
+        "seconds": 0.0,
+        "agent": "human",
+        "summary": "asked for changes: 1) Health insurance: remove the statement that students must register with PVZP, the bilateral-agreement advice, and the CZK 17,000 price. They come from an outdated article; students can now choose any authorised insurer. Keep only that insurance is compulsory and comes back every year, and tell readers to compare current prices with several insurers. 2) Proof of funds: over 12 months the formula (the initial amount plus the monthly amount for each additional month) gives exactly CZK 115,810, so say that these two sources agree and that only the third guide gives a different figure. 3) Delete the sentence that says the multiplication is our own arithmetic."
+      },
+      {
+        "node": "editor",
+        "seconds": 13.9,
+        "agent": "editor",
+        "summary": "1092 to 1026 words in 1 attempt(s)"
+      },
+      {
+        "node": "seo",
+        "seconds": 5.4,
+        "agent": "seo",
+        "summary": "slug 'non-eu-student-cost-czech-republic'"
+      }
+    ]
   }
 ]
