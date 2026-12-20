@@ -983,5 +983,34 @@
         "summary": "slug 'non-eu-student-cost-czech-republic'"
       }
     ]
+  },
+  {
+    "phase": "resume",
+    "started": "2026-12-20T20:28:26+00:00",
+    "seconds": 0.0,
+    "trace_url": "https://smith.langchain.com/public/c9a31bc7-8d5a-4ea2-9d2a-495ffce705b4/r",
+    "models": {
+      "researcher": "claude-haiku-5-5",
+      "outliner": "claude-sonnet-5-5",
+      "writer": "claude-sonnet-5-5",
+      "fact_checker": "claude-opus-5-5",
+      "editor": "claude-sonnet-5-5",
+      "seo": "claude-haiku-5-5"
+    },
+    "usage": {},
+    "events": [
+      {
+        "node": "human_approval",
+        "seconds": 0.0,
+        "agent": "human",
+        "summary": "approved"
+      },
+      {
+        "node": "publisher",
+        "seconds": 0.0,
+        "agent": "publisher",
+        "summary": "written to output/non-eu-student-cost-czech-republic.md"
+      }
+    ]
   }
 ]

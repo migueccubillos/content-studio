@@ -78,3 +78,15 @@ LangSmith trace: https://smith.langchain.com/public/11e9587c-7f09-42f6-a834-4e25
 |---|---:|---:|
 | `claude-sonnet-5-5` | 2,704 | 2,499 |
 | `claude-haiku-5-5` | 2,584 | 1,102 |
+
+## Resume: 2026-12-20T20:28:26+00:00
+
+LangSmith trace: https://smith.langchain.com/public/c9a31bc7-8d5a-4ea2-9d2a-495ffce705b4/r
+
+| Agent | Seconds | What happened |
+|---|---:|---|
+| human | 0.0 | approved |
+| publisher | 0.0 | written to output/non-eu-student-cost-czech-republic.md |
+
+| Model | Input tokens | Output tokens |
+|---|---:|---:|
