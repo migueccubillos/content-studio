@@ -181,7 +181,7 @@ def editor(state: StudioState) -> dict:
     feedback = state.get("human_feedback") or ""
     before = state["edited"] if feedback and state.get("edited") else draft_text(state["draft"])
     parts = [brief_text(state), f"Draft ({checks.word_count(before)} words):\n\n{before}"]
-    if state.get("open_issues"):
+    if state.get("open_issues") and not feedback:     # on a human revision they were already handled
         parts.append("UNRESOLVED CLAIMS. Delete them or reduce them to what is certain:\n"
                      + "\n".join(f'- "{i["claim"]}": {i["problem"]}' for i in state["open_issues"]))
     if feedback:
