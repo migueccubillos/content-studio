@@ -1,0 +1,82 @@
+# Runs the pipeline on GitHub with the keys stored as repository secrets.
+# "run" stops at the human approval gate. After reading review.md, start the workflow again with
+# approve / revise / reject and the same thread name.
+name: content-studio
+
+on:
+  workflow_dispatch:
+    inputs:
+      action:
+        type: choice
+        options: [run, approve, revise, reject]
+        default: run
+      thread:
+        description: Run name (letters, digits and hyphens)
+        required: true
+      topic:
+        description: Topic (only for "run")
+      feedback:
+        description: What to change (only for "revise")
+
+permissions:
+  contents: write
+  actions: read
+
+concurrency: content-studio
+
+jobs:
+  pipeline:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    env:
+      ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+      LANGSMITH_API_KEY: ${{ secrets.LANGSMITH_API_KEY }}
+      LANGSMITH_ENDPOINT: ${{ vars.LANGSMITH_ENDPOINT || 'https://api.smith.langchain.com' }}
+      LANGSMITH_TRACING: "true"
+      LANGSMITH_PROJECT: content-studio
+      ACTION: ${{ inputs.action }}
+      THREAD: ${{ inputs.thread }}
+      TOPIC: ${{ inputs.topic }}
+      FEEDBACK: ${{ inputs.feedback }}
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: pip install -r requirements.txt
+      - run: python -m pytest -q
+
+      - name: Validate the run name
+        run: '[[ "$THREAD" =~ ^[A-Za-z0-9-]+$ ]] || { echo "Invalid thread name"; exit 1; }'
+
+      - name: Restore the paused state
+        if: inputs.action != 'run'
+        run: |
+          id=$(gh api "repos/$GITHUB_REPOSITORY/actions/artifacts?name=state-$THREAD&per_page=1" --jq '.artifacts[0].workflow_run.id')
+          gh run download "$id" --name "state-$THREAD" --dir .state
+
+      - name: Run the agents
+        run: |
+          case "$ACTION" in
+            run)     python -m content_studio run "$TOPIC" --thread "$THREAD" --no-prompt --share ;;
+            approve) python -m content_studio resume "$THREAD" --approve --share ;;
+            revise)  python -m content_studio resume "$THREAD" --revise "$FEEDBACK" --share ;;
+            reject)  python -m content_studio resume "$THREAD" --reject --share ;;
+          esac
+          [ -f "runs/$THREAD/review.md" ] && cat "runs/$THREAD/review.md" >> "$GITHUB_STEP_SUMMARY" || true
+
+      - name: Save the paused state
+        uses: actions/upload-artifact@v4
+        with:
+          name: state-${{ inputs.thread }}
+          path: .state/checkpoints.sqlite
+          include-hidden-files: true
+
+      - name: Commit the results
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add output runs
+          git diff --cached --quiet || { git commit -m "Content Studio: $ACTION $THREAD"; git pull --rebase; git push; }
