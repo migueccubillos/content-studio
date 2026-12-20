@@ -22,7 +22,7 @@ DEFAULT_MODELS = {
 
 MAX_TOKENS = 16_000          # includes thinking tokens on models that think by default
 MAX_SEARCHES = 5             # web searches the researcher may run
-MAX_CANDIDATES = 12          # pages downloaded after searching
+MAX_CANDIDATES = 16          # pages downloaded after searching
 MIN_SOURCES, MAX_SOURCES = 3, 8
 SOURCE_CHARS = 9_000         # text kept per source; researcher and fact-checker see the same window
 EDITOR_ATTEMPTS = 3

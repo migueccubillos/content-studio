@@ -43,7 +43,7 @@ def structured(role: str, schema: type[T], user: str) -> T:
 
 
 def web_search(role: str, user: str) -> list[dict]:
-    """Let the model search with Anthropic's server-side tool. Returns the raw hits: [{url, title}]."""
+    """Let the model search with Anthropic's server-side tool. Returns [{url, title, rank}]."""
     tool = {"type": "web_search_20250305", "name": "web_search", "max_uses": config.MAX_SEARCHES}
     llm = _model(role).bind_tools([tool])
     messages = _messages(role, user)
@@ -66,5 +66,6 @@ def extract_hits(reply: AIMessage) -> list[dict]:
         if isinstance(results, dict):                 # the API reports search errors with HTTP 200
             print(f"  web search error: {results.get('error_code')}")
             continue
-        hits += [{"url": r["url"], "title": r.get("title", "")} for r in results or [] if r.get("url")]
+        hits += [{"url": r["url"], "title": r.get("title", ""), "rank": rank}
+                 for rank, r in enumerate(results or [], 1) if r.get("url")]
     return hits

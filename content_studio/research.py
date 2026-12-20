@@ -18,11 +18,11 @@ MAX_PER_DOMAIN = 3
 
 
 def dedupe(hits: list[dict]) -> list[dict]:
-    """Drop repeated URLs and stop one website from filling the corpus."""
+    """Best hits of every search first, no repeated URLs, and no website filling the corpus."""
     seen: set[str] = set()
     per_domain: dict[str, int] = {}
     out = []
-    for h in hits:
+    for h in sorted(hits, key=lambda h: h.get("rank", 0)):      # stable sort: takes turns between searches
         url = urldefrag(h["url"]).url.rstrip("/")
         domain = urlparse(url).netloc.removeprefix("www.")
         if url in seen or per_domain.get(domain, 0) >= MAX_PER_DOMAIN:

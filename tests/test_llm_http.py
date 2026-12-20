@@ -58,6 +58,6 @@ def test_web_search_hits_errors_and_pause_turn(api):
     error = {"type": "web_search_tool_result", "tool_use_id": "srvtoolu_1",
              "content": {"type": "web_search_tool_result_error", "error_code": "max_uses_exceeded"}}
     replies += [([use, ok], "pause_turn"), ([use, error, {"type": "text", "text": "done"}], "end_turn")]
-    assert llm.web_search("researcher", "hi") == [{"url": "https://a.com", "title": "A"}]
+    assert llm.web_search("researcher", "hi") == [{"url": "https://a.com", "title": "A", "rank": 1}]
     assert requests[0]["tools"][0]["type"] == "web_search_20250305"
     assert requests[1]["messages"][-1]["content"][1]["content"][0]["encrypted_content"] == "e"

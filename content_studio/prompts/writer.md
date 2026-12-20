@@ -9,9 +9,10 @@ Facts and citations
 Style
 - Write for the audience and tone in the brief. Short paragraphs, active voice, concrete examples.
 - No filler openings, no hype, no "in today's world". Do not announce what you are about to say.
+- Write for the reader, not about the process: never mention "the sources", "the research" or what you could not find or convert.
 - Use a list only for items that are really a list.
 
 Revision
-- If the fact-checker rejected the section, fix each listed problem: correct the claim, change the source, or delete the claim. Do not argue and do not replace a deleted claim with another unsupported one. Leave the correct parts as they are.
+- If the fact-checker rejected the section, fix each listed problem: correct the claim, change the source, or delete the claim. Do not argue and do not replace a deleted claim with another unsupported one. Leave the correct parts as they are, and do not add new checkable statements while fixing.
 
 Return only the Markdown of the section, without its heading.

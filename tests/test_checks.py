@@ -35,3 +35,8 @@ def test_dedupe_limits_each_domain():
     hits = [{"url": f"https://www.a.com/{i}"} for i in range(5)] + [{"url": "https://b.com/x#top"}, {"url": "https://b.com/x/"}]
     assert [h["url"] for h in research.dedupe(hits)] == [
         "https://www.a.com/0", "https://www.a.com/1", "https://www.a.com/2", "https://b.com/x"]
+
+
+def test_every_search_gets_a_turn():
+    hits = [{"url": f"https://first{i}.com", "rank": i} for i in (1, 2, 3)] + [{"url": "https://official.gov", "rank": 1}]
+    assert [h["url"] for h in research.dedupe(hits)][:2] == ["https://first1.com", "https://official.gov"]
