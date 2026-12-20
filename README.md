@@ -105,11 +105,53 @@ Each run writes:
 - `output/<slug>.md`: the approved post
 - `runs/<thread>/report.md`: what each agent did, the problems the fact-checker found, tokens per model and the trace link (`report.json` has every claim and verdict)
 
-<!-- RUN_SECTION -->
+## Example run
+
+**Topic:** "What it really costs to study in the Czech Republic as a non-EU student in 2026"
+
+| Deliverable | Where |
+|---|---|
+| Final post | [`output/non-eu-student-cost-czech-republic.md`](output/non-eu-student-cost-czech-republic.md) |
+| Trace 1: full pipeline, up to the approval gate | [LangSmith](https://smith.langchain.com/public/6bfc1502-254e-4423-a870-eab88e846871/r) |
+| Trace 2: the human asks for changes, editor and SEO run again | [LangSmith](https://smith.langchain.com/public/11e9587c-7f09-42f6-a834-4e257519b6d5/r) |
+| Trace 3: the human approves, the post is published | @@TRACE3@@ |
+| Every claim, verdict and token count | [`runs/study-costs-czechia-2/`](runs/study-costs-czechia-2/report.md) |
+
+The pause between phases can last hours and each phase is a separate process, so LangSmith shows three traces. They share the same `thread_id`.
+
+![LangSmith trace: the writer and the fact-checker alternate three times before the editor](docs/langsmith-trace.png)
+
+| Step | Result |
+|---|---|
+| Researcher | 47 search hits, 12 pages read, 6 sources kept |
+| Fact-checker, round 1 | 18 claims checked, 6 problems: back to the writer |
+| Fact-checker, round 2 | 20 claims checked, 4 problems: back to the writer |
+| Fact-checker, round 3 | 19 claims checked, 6 problems: revision limit, the editor has to remove them |
+| Human gate | Changes requested (outdated insurance rule, unclear visa figure, one filler sentence) |
+| Editor + SEO again | 1,092 to 1,026 words, then approved |
+
+The first phase took 3.9 minutes and cost about 0.72 USD at list prices.
+
+## Retrospective
+
+**What worked**
+
+- **The loop caught real errors.** In the [first test run](runs/study-costs-czechia/report.md) the draft said that no source mentioned how much students earn, but one did. In the second, it said diplomas are recognised "not by the ministry", which drops an exception that the source states.
+- **Rewriting only the rejected sections** kept the correct text stable and made revisions cheaper.
+- **Plain code as a second checker.** It flagged figures without a citation that the model had let through, and it stops the editor from adding numbers.
+- **The human gate found what the agents could not.** The draft said students must register with one specific insurer. The source did say so, but it was from May 2023, and that monopoly ended in September 2023. The post went back to the editor and the claim was removed.
+
+**What didn't work**
+
+- **Matching a source is not the same as being true.** The insurance claim passed the fact-checker because no agent looks at how old a page is. The next step would be to extract the publication date and reject old sources for rules and prices.
+- **The first run only cited commercial guides.** The page limit was filled by the first search, so official sites found by later searches were never read. Now the searches take turns. The second run cites gov.cz and concrete university fees, but five of its six sources are still secondary.
+- **The loop does not always converge.** The second run went from 6 problems to 4 and back to 6, because each rewrite can add new sentences without a citation. Raising the limit would cost more without guaranteeing a clean draft.
+- **The editor does not always obey.** It had to remove the unresolved claims, but it kept one (the yearly living cost) and added an awkward explanation, which the human then had to cut.
+- **The fact-checker is expensive:** about two thirds of the cost and 45% of the time. Checking each section only against the sources it cites would reduce both.
 
 ## Limitations
 
-- The pipeline proves that a claim matches its source, not that the source is right.
+- The pipeline proves that a claim matches its source, not that the source is right or up to date (see the retrospective).
 - After the editor, only figures and citations are re-checked (by code). A subtle change of meaning without a new number could pass; the human gate is the last control.
 - Pages that need JavaScript, PDFs and sites that block bots are skipped.
 - Only the first 9,000 characters of each page are used.
