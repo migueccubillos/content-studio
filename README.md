@@ -114,7 +114,7 @@ Each run writes:
 | Final post | [`output/non-eu-student-cost-czech-republic.md`](output/non-eu-student-cost-czech-republic.md) |
 | Trace 1: full pipeline, up to the approval gate | [LangSmith](https://smith.langchain.com/public/6bfc1502-254e-4423-a870-eab88e846871/r) |
 | Trace 2: the human asks for changes, editor and SEO run again | [LangSmith](https://smith.langchain.com/public/11e9587c-7f09-42f6-a834-4e257519b6d5/r) |
-| Trace 3: the human approves, the post is published | @@TRACE3@@ |
+| Trace 3: the human approves, the post is published | [LangSmith](https://smith.langchain.com/public/c9a31bc7-8d5a-4ea2-9d2a-495ffce705b4/r) |
 | Every claim, verdict and token count | [`runs/study-costs-czechia-2/`](runs/study-costs-czechia-2/report.md) |
 
 The pause between phases can last hours and each phase is a separate process, so LangSmith shows three traces. They share the same `thread_id`.
